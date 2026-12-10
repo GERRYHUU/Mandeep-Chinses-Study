@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Mandeep Chinese Learning</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f0eb;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+    }
+    .app {
+      max-width: 500px;
+      width: 100%;
+      background: #fffaf5;
+      border-radius: 32px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      padding: 20px 16px 28px;
+      border: 1px solid #f0e0d0;
+      position: relative;
+      margin: 10px 0;
+    }
+    .header-days {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      color: #a07a5a;
+      background: #f7ede4;
+      border-radius: 60px;
+      padding: 8px 16px;
+      margin-bottom: 12px;
+      border: 1px solid #e6d5c0;
+    }
+    .days-badge {
+      background: #d9b99b;
+      color: #3e2e1f;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .days-badge span { font-size: 18px; }
+    .app-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #5e3e2b;
+      text-align: center;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+    .app-title small {
+      font-size: 14px;
+      font-weight: 400;
+      color: #b8a28c;
+      display: block;
+      margin-top: 2px;
+    }
+    .theme-banner {
+      background: #e8d8c8;
+      border-radius: 20px;
+      padding: 10px 16px;
+      margin: 8px 0 12px;
+      text-align: center;
+      border: 1px solid #d6c1ae;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .theme-banner .theme-main {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4e3a28;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-banner .theme-main .emoji { font-size: 20px; }
+    .theme-banner .theme-sub {
+      font-size: 12px;
+      color: #8f6f57;
+      letter-spacing: 0.3px;
+    }
+    .scene-pic {
+      width: 100%;
+      height: 110px;
+      border-radius: 24px;
+      margin: 8px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg,#f3e8df,#e2d3c4);
+      border: 1px solid #d9c7b6;
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .scene-pic .pic-emoji { font-size: 60px; line-height: 1; }
+    .word-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      border: 1px solid #efe1d2;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    .hanzi-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .hanzi-big {
+      font-size: 64px;
+      font-weight: 700;
+      color: #3f2c1b;
+      text-align: center;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .speak-btn {
+      background: #f0e6dc;
+      border: 1px solid #d9c7b6;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      flex-shrink: 0;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .speak-btn:active { transform: scale(0.92); background: #e0d2c4; }
+    .speak-btn.small-speak {
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+    }
+    .pinyin-tone {
+      text-align: center;
+      font-size: 20px;
+      color: #b37b5b;
+      letter-spacing: 1px;
+      margin: 2px 0;
+      font-weight: 500;
+    }
+    .pos-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 4px 0 6px;
+      font-size: 13px;
+      color: #6b5240;
+    }
+    .pos-tag {
+      background: #f3e7dc;
+      border: 1px solid #e2cfbd;
+      border-radius: 30px;
+      padding: 2px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.4;
+    }
+    .pos-tag .pos-lang {
+      font-size: 10px;
+      font-weight: 700;
+      color: #aa7a58;
+      background: #fff6ee;
+      border-radius: 20px;
+      padding: 1px 6px;
+      letter-spacing: 0.5px;
+    }
+    .radical-info {
+      text-align: center;
+      font-size: 14px;
+      color: #9b8573;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed #e1cfbd;
+      padding-bottom: 6px;
+    }
+    .meaning-block {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 18px;
+      font-size: 15px;
+      color: #4f3e2e;
+      margin-top: 6px;
+    }
+    .meaning-block .lang {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .meaning-block .lang span:first-child {
+      font-weight: 600;
+      color: #aa7a58;
+      font-size: 13px;
+      background: #f5ece3;
+      padding: 2px 8px;
+      border-radius: 30px;
+    }
+    .example-sentence {
+      background: #faf4ee;
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #5b4636;
+      border-left: 4px solid #d9b99b;
+      line-height: 1.5;
+    }
+    .cn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .example-sentence .cn { flex: 1; font-weight: 500; color: #3e2e1f; }
+    .example-sentence .es { color: #8f6f57; font-style: italic; margin-top: 2px; }
+    .progress-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #7e6652;
+      background: #f3eae1;
+      padding: 10px 16px;
+      border-radius: 40px;
+    }
+    .score-badge {
+      background: #d9b99b;
+      color: #3b2b1b;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .progress-text { font-weight: 500; }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin: 10px 0 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 14px 10px;
+      border-radius: 60px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      background: #d9b99b;
+      color: #2b1e13;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 0 #b3947a;
+      text-align: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #b3947a; }
+    .btn.secondary {
+      background: #e9ddd2;
+      box-shadow: 0 4px 0 #cbb7a4;
+      color: #4f3a28;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      transform: translateY(0);
+      box-shadow: 0 4px 0 #b3947a;
+      pointer-events: none;
+    }
+    .btn.small {
+      font-size: 14px;
+      padding: 10px 16px;
+      min-width: auto;
+      flex: 0 1 auto;
+    }
+    .quiz-area {
+      background: #f5ece4;
+      border-radius: 24px;
+      padding: 16px;
+      margin: 8px 0 6px;
+      border: 1px solid #e1cfbd;
+    }
+    .quiz-question {
+      font-size: 17px;
+      font-weight: 600;
+      color: #3e2e1f;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .quiz-pinyin-big {
+      font-size: 32px;
+      color: #a0643c;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .quiz-input {
+      padding: 14px 16px;
+      border-radius: 40px;
+      border: 2px solid #d9c3b0;
+      font-size: 18px;
+      background: #fffcf9;
+      outline: none;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    .quiz-input:focus {
+      border-color: #b08b70;
+      box-shadow: 0 0 0 3px rgba(176,139,112,0.2);
+    }
+    .quiz-input::placeholder { color: #b8a99b; font-size: 15px; }
+    .feedback {
+      text-align: center;
+      font-size: 16px;
+      margin: 8px 0 4px;
+      min-height: 28px;
+      font-weight: 500;
+      color: #5b4636;
+    }
+    .feedback.correct { color: #2e7d5e; }
+    .feedback.wrong { color: #b34a4a; }
+    .encouragement {
+      text-align: center;
+      font-size: 14px;
+      color: #b28b6f;
+      margin-top: 12px;
+      font-style: italic;
+      background: #f9f3ed;
+      padding: 8px 10px;
+      border-radius: 30px;
+      border: 1px solid #e7d9cc;
+    }
+    .hidden { display: none !important; }
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fffaf5;
+      border-radius: 32px;
+      padding: 24px 20px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      border: 1px solid #e6d5c0;
+      text-align: center;
+    }
+    .modal-box h3 {
+      font-size: 20px;
+      color: #4e3a28;
+      margin-bottom: 8px;
+    }
+    .modal-box p {
+      font-size: 15px;
+      color: #7e6652;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .modal-box .btn {
+      width: auto;
+      display: inline-block;
+      padding: 12px 28px;
+      margin: 0 6px;
+    }
+    @media (max-width: 400px) {
+      .app { padding: 16px 12px 22px; }
+      .hanzi-big { font-size: 52px; }
+      .speak-btn { width: 40px; height: 40px; font-size: 20px; }
+      .speak-btn.small-speak { width: 30px; height: 30px; font-size: 15px; }
+      .btn { min-width: 90px; font-size: 15px; padding: 12px 8px; }
+      .quiz-pinyin-big { font-size: 28px; }
+      .modal-box .btn { padding: 10px 18px; font-size: 15px; }
+      .pos-row { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="header-days">
+      <span>📅 打卡</span>
+      <div class="days-badge">
+        <span>🔥</span> <span id="dayCountDisplay">1</span> 天
+      </div>
+    </div>
+
+    <div class="app-title">
+      Mandeep Chinese Learning
+      <small>每天10个汉字 · 主题学习 · 西语鼓励</small>
+    </div>
+
+    <div class="theme-banner" id="themeBanner">
+      <div class="theme-main">
+        <span class="emoji" id="themeEmoji">🔢</span>
+        <span id="themeText">基础数字与方向</span>
+      </div>
+      <div class="theme-sub" id="themeSub">Basic Numbers & Directions · Números básicos y direcciones</div>
+    </div>
+
+    <div class="scene-pic" id="scenePic">
+      <span class="pic-emoji" id="picEmoji">🌅</span>
+    </div>
+
+    <div id="studyArea">
+      <div class="word-card">
+        <div class="hanzi-row">
+          <div class="hanzi-big" id="hanziDisplay">一</div>
+          <button class="speak-btn" id="speakBtn" title="播放发音">🔊</button>
+        </div>
+        <div class="pinyin-tone" id="pinyinDisplay">yī</div>
+        <div class="pos-row" id="posRow">
+          <span class="pos-tag"><span class="pos-lang">中</span> 数词</span>
+          <span class="pos-tag"><span class="pos-lang">EN</span> numeral</span>
+          <span class="pos-tag"><span class="pos-lang">ES</span> numeral</span>
+        </div>
+        <div class="radical-info" id="radicalDisplay">偏旁：一 · 部首：一</div>
+        <div class="meaning-block">
+          <div class="lang"><span>EN</span> <span id="enMeaning">one</span></div>
+          <div class="lang"><span>ES</span> <span id="esMeaning">uno</span></div>
+        </div>
+        <div class="example-sentence" id="exampleSentence">
+          <div class="cn-row">
+            <div class="cn" id="exampleCn">我有一本书。</div>
+            <button class="speak-btn small-speak" id="exampleSpeakBtn" title="朗读例句">🔊</button>
+          </div>
+          <div class="es" id="exampleEs">Tengo un libro.</div>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <span class="progress-text" id="progressText">汉字 1 / 10</span>
+        <span class="score-badge">🏆 <span id="scoreDisplay">0</span> 分</span>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn" id="nextWordBtn">➡️ 下一个汉字</button>
+        <button class="btn secondary" id="reviewBtn">📖 上一个</button>
+      </div>
+    </div>
+
+    <div id="quizArea" class="quiz-area hidden">
+      <div class="quiz-question" id="quizQuestionText">✍️ 根据拼音和英文意思填写汉字</div>
+      <div class="quiz-pinyin-big" id="quizPinyin">yī</div>
+      <div style="text-align: center; margin: 6px 0; font-size: 16px; color: #7e6652;" id="quizEnHint">one</div>
+      <div class="input-row">
+        <input type="text" class="quiz-input" id="quizInput" placeholder="输入汉字..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="btn-group" style="margin-top: 8px;">
+        <button class="btn" id="submitAnswerBtn">✅ 提交答案</button>
+        <button class="btn secondary" id="nextQuizBtn" disabled>➡️ 下一题</button>
+      </div>
+      <div class="encouragement" id="encouragementMsg">¡Sigue así, lo estás haciendo genial! 🌟</div>
+      <div style="text-align: right; margin-top: 6px;">
+        <button class="btn secondary small" id="restartBtn">🔄 重新开始</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 8px; text-align: center;" id="globalRestartWrap">
+      <button class="btn secondary small" id="globalRestartBtn">🔄 重新开始</button>
+    </div>
+  </div>
+
+  <div id="reviewModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3>📚 复习昨日汉字</h3>
+      <p>根据拼音填写汉字，完成复习后开始今天的新汉字。</p>
+      <div id="modalQuizContent" style="margin: 16px 0;">
+        <div style="font-size: 28px; color: #a0643c; font-weight: 600; text-align: center;" id="modalPinyin">yī</div>
+        <input type="text" class="quiz-input" id="modalInput" placeholder="输入汉字..." autocomplete="off" style="margin-top: 10px;">
+        <div class="feedback" id="modalFeedback" style="min-height: 24px;"></div>
+      </div>
+      <div>
+        <button class="btn small" id="modalSubmitBtn">提交</button>
+        <button class="btn secondary small" id="modalSkipBtn">跳过</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const THEMED_BANKS = {
+        '基础数字与方向': {
+          emoji: '🔢',
+          en: 'Basic Numbers & Directions',
+          es: 'Números básicos y direcciones',
+          words: [
+            { hanzi: '一', pinyin: 'yī', radical: '偏旁：一 · 部首：一', posCn: '数词', posEn: 'numeral', posEs: 'numeral', en: 'one', es: 'uno', emoji: '1️⃣', exampleCn: '我有一本书。', exampleEs: 'Tengo un libro.' },
+            { hanzi: '二', pinyin: 'èr', radical: '偏旁：二 · 部首：二', posCn: '数词', posEn: 'numeral', posEs: 'numeral', en: 'two', es: 'dos', emoji: '2️⃣', exampleCn: '我有二个苹果。', exampleEs: 'Tengo dos manzanas.' },
+            { hanzi: '三', pinyin: 'sān', radical: '偏旁：一 · 部首：一', posCn: '数词', posEn: 'numeral', posEs: 'numeral', en: 'three', es: 'tres', emoji: '3️⃣', exampleCn: '三个人在吃饭。', exampleEs: 'Tres personas están comiendo.' },
+            { hanzi: '十', pinyin: 'shí', radical: '偏旁：十 · 部首：十', posCn: '数词', posEn: 'numeral', posEs: 'numeral', en: 'ten', es: 'diez', emoji: '🔟', exampleCn: '十全十美。', exampleEs: 'Perfecto en todos los sentidos.' },
+            { hanzi: '上', pinyin: 'shàng', radical: '偏旁：一 · 部首：一', posCn: '方位词', posEn: 'noun of locality', posEs: 'sustantivo de localidad', en: 'up', es: 'arriba', emoji: '⬆️', exampleCn: '书在桌子上。', exampleEs: 'El libro está sobre la mesa.' },
+            { hanzi: '下', pinyin: 'xià', radical: '偏旁：一 · 部首：一', posCn: '方位词', posEn: 'noun of locality', posEs: 'sustantivo de localidad', en: 'down', es: 'abajo', emoji: '⬇️', exampleCn: '桌子下有一只猫。', exampleEs: 'Hay un gato debajo de la mesa.' },
+            { hanzi: '中', pinyin: 'zhōng', radical: '偏旁：丨 · 部首：丨', posCn: '方位词', posEn: 'noun of locality', posEs: 'sustantivo de localidad', en: 'middle', es: 'medio', emoji: '🎯', exampleCn: '中国在中间。', exampleEs: 'China está en el medio.' },
+            { hanzi: '大', pinyin: 'dà', radical: '偏旁：大 · 部首：大', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'big', es: 'grande', emoji: '🐘', exampleCn: '大象很大。', exampleEs: 'El elefante es muy grande.' },
+            { hanzi: '小', pinyin: 'xiǎo', radical: '偏旁：小 · 部首：小', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'small', es: 'pequeño', emoji: '🐜', exampleCn: '小猫很小。', exampleEs: 'El gatito es pequeño.' },
+            { hanzi: '左', pinyin: 'zuǒ', radical: '偏旁：工 · 部首：工', posCn: '方位词', posEn: 'noun of locality', posEs: 'sustantivo de localidad', en: 'left', es: 'izquierda', emoji: '⬅️', exampleCn: '左手拿书。', exampleEs: 'Sostengo el libro con la mano izquierda.' },
+            { hanzi: '右', pinyin: 'yòu', radical: '偏旁：口 · 部首：口', posCn: '方位词', posEn: 'noun of locality', posEs: 'sustantivo de localidad', en: 'right', es: 'derecha', emoji: '➡️', exampleCn: '右手写字。', exampleEs: 'Escribo con la mano derecha.' }
+          ]
+        },
+        '自然与天气': {
+          emoji: '🌿',
+          en: 'Nature & Weather',
+          es: 'Naturaleza y clima',
+          words: [
+            { hanzi: '日', pinyin: 'rì', radical: '偏旁：日 · 部首：日', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'sun', es: 'sol', emoji: '☀️', exampleCn: '日光照亮了大地。', exampleEs: 'La luz del sol ilumina la tierra.' },
+            { hanzi: '月', pinyin: 'yuè', radical: '偏旁：月 · 部首：月', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'moon', es: 'luna', emoji: '🌙', exampleCn: '月亮很圆。', exampleEs: 'La luna está muy redonda.' },
+            { hanzi: '星', pinyin: 'xīng', radical: '偏旁：日 · 部首：日', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'star', es: 'estrella', emoji: '⭐', exampleCn: '星星很亮。', exampleEs: 'Las estrellas son brillantes.' },
+            { hanzi: '云', pinyin: 'yún', radical: '偏旁：二 · 部首：二', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'cloud', es: 'nube', emoji: '☁️', exampleCn: '云在天空。', exampleEs: 'Las nubes están en el cielo.' },
+            { hanzi: '雨', pinyin: 'yǔ', radical: '偏旁：雨 · 部首：雨', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'rain', es: 'lluvia', emoji: '🌧️', exampleCn: '下雨了。', exampleEs: 'Está lloviendo.' },
+            { hanzi: '雪', pinyin: 'xuě', radical: '偏旁：雨 · 部首：雨', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'snow', es: 'nieve', emoji: '❄️', exampleCn: '雪很白。', exampleEs: 'La nieve es blanca.' },
+            { hanzi: '风', pinyin: 'fēng', radical: '偏旁：风 · 部首：风', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'wind', es: 'viento', emoji: '💨', exampleCn: '风很大。', exampleEs: 'El viento es fuerte.' },
+            { hanzi: '天', pinyin: 'tiān', radical: '偏旁：大 · 部首：一', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'sky', es: 'cielo', emoji: '🌤️', exampleCn: '天很蓝。', exampleEs: 'El cielo es azul.' },
+            { hanzi: '地', pinyin: 'dì', radical: '偏旁：土 · 部首：土', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'ground', es: 'suelo', emoji: '🌍', exampleCn: '地很平。', exampleEs: 'El suelo es plano.' },
+            { hanzi: '山', pinyin: 'shān', radical: '偏旁：山 · 部首：山', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'mountain', es: 'montaña', emoji: '⛰️', exampleCn: '那座山很高。', exampleEs: 'Esa montaña es muy alta.' },
+            { hanzi: '水', pinyin: 'shuǐ', radical: '偏旁：水 · 部首：水', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'water', es: 'agua', emoji: '💧', exampleCn: '我要喝水。', exampleEs: 'Quiero beber agua.' },
+            { hanzi: '火', pinyin: 'huǒ', radical: '偏旁：火 · 部首：火', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'fire', es: 'fuego', emoji: '🔥', exampleCn: '火很危险。', exampleEs: 'El fuego es peligroso.' }
+          ]
+        },
+        '身体部位': {
+          emoji: '🧑',
+          en: 'Body Parts',
+          es: 'Partes del cuerpo',
+          words: [
+            { hanzi: '人', pinyin: 'rén', radical: '偏旁：人 · 部首：人', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'person', es: 'persona', emoji: '🧑', exampleCn: '他是一个好人。', exampleEs: 'Él es una buena persona.' },
+            { hanzi: '口', pinyin: 'kǒu', radical: '偏旁：口 · 部首：口', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'mouth', es: 'boca', emoji: '👄', exampleCn: '张开你的口。', exampleEs: 'Abre tu boca.' },
+            { hanzi: '手', pinyin: 'shǒu', radical: '偏旁：手 · 部首：手', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'hand', es: 'mano', emoji: '✋', exampleCn: '请举起手。', exampleEs: 'Levanta la mano, por favor.' },
+            { hanzi: '目', pinyin: 'mù', radical: '偏旁：目 · 部首：目', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'eye', es: 'ojo', emoji: '👁️', exampleCn: '闭上眼睛。', exampleEs: 'Cierra los ojos.' },
+            { hanzi: '耳', pinyin: 'ěr', radical: '偏旁：耳 · 部首：耳', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'ear', es: 'oreja', emoji: '👂', exampleCn: '耳朵听声音。', exampleEs: 'Las orejas escuchan sonidos.' },
+            { hanzi: '足', pinyin: 'zú', radical: '偏旁：足 · 部首：足', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'foot', es: 'pie', emoji: '🦶', exampleCn: '我的足很大。', exampleEs: 'Mi pie es grande.' },
+            { hanzi: '心', pinyin: 'xīn', radical: '偏旁：心 · 部首：心', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'heart', es: 'corazón', emoji: '❤️', exampleCn: '心很重要。', exampleEs: 'El corazón es importante.' },
+            { hanzi: '头', pinyin: 'tóu', radical: '偏旁：大 · 部首：大', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'head', es: 'cabeza', emoji: '🧑', exampleCn: '头很疼。', exampleEs: 'Me duele la cabeza.' },
+            { hanzi: '眼', pinyin: 'yǎn', radical: '偏旁：目 · 部首：目', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'eye', es: 'ojo', emoji: '👁️', exampleCn: '眼睛很大。', exampleEs: 'Los ojos son grandes.' },
+            { hanzi: '鼻', pinyin: 'bí', radical: '偏旁：鼻 · 部首：鼻', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'nose', es: 'nariz', emoji: '👃', exampleCn: '鼻子很灵。', exampleEs: 'La nariz es sensible.' },
+            { hanzi: '嘴', pinyin: 'zuǐ', radical: '偏旁：口 · 部首：口', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'mouth', es: 'boca', emoji: '👄', exampleCn: '嘴巴很小。', exampleEs: 'La boca es pequeña.' },
+            { hanzi: '腿', pinyin: 'tuǐ', radical: '偏旁：月 · 部首：月', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'leg', es: 'pierna', emoji: '🦵', exampleCn: '腿很长。', exampleEs: 'Las piernas son largas.' }
+          ]
+        },
+        '家庭与称谓': {
+          emoji: '👨‍👩‍👧',
+          en: 'Family & Titles',
+          es: 'Familia y títulos',
+          words: [
+            { hanzi: '爸', pinyin: 'bà', radical: '偏旁：父 · 部首：父', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'father', es: 'padre', emoji: '👨', exampleCn: '爸爸很爱我。', exampleEs: 'Mi padre me ama.' },
+            { hanzi: '妈', pinyin: 'mā', radical: '偏旁：女 · 部首：女', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'mother', es: 'madre', emoji: '👩', exampleCn: '妈妈很好。', exampleEs: 'Mi madre es muy buena.' },
+            { hanzi: '哥', pinyin: 'gē', radical: '偏旁：口 · 部首：口', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'elder brother', es: 'hermano mayor', emoji: '👨', exampleCn: '哥哥很高。', exampleEs: 'Mi hermano mayor es alto.' },
+            { hanzi: '姐', pinyin: 'jiě', radical: '偏旁：女 · 部首：女', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'elder sister', es: 'hermana mayor', emoji: '👩', exampleCn: '姐姐很漂亮。', exampleEs: 'Mi hermana mayor es hermosa.' },
+            { hanzi: '弟', pinyin: 'dì', radical: '偏旁：弓 · 部首：弓', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'younger brother', es: 'hermano menor', emoji: '👦', exampleCn: '弟弟很可爱。', exampleEs: 'Mi hermano menor es lindo.' },
+            { hanzi: '妹', pinyin: 'mèi', radical: '偏旁：女 · 部首：女', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'younger sister', es: 'hermana menor', emoji: '👧', exampleCn: '妹妹很小。', exampleEs: 'Mi hermana menor es pequeña.' },
+            { hanzi: '家', pinyin: 'jiā', radical: '偏旁：宀 · 部首：宀', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'home', es: 'casa', emoji: '🏠', exampleCn: '我家很温暖。', exampleEs: 'Mi casa es cálida.' },
+            { hanzi: '友', pinyin: 'yǒu', radical: '偏旁：又 · 部首：又', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'friend', es: 'amigo', emoji: '👫', exampleCn: '他是我朋友。', exampleEs: 'Él es mi amigo.' },
+            { hanzi: '爱', pinyin: 'ài', radical: '偏旁：爫 · 部首：爫', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'love', es: 'amar', emoji: '❤️', exampleCn: '我爱我的家。', exampleEs: 'Amo a mi familia.' },
+            { hanzi: '亲', pinyin: 'qīn', radical: '偏旁：立 · 部首：立', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'relative', es: 'pariente', emoji: '👪', exampleCn: '亲人很重要。', exampleEs: 'Los familiares son importantes.' }
+          ]
+        },
+        '饮食': {
+          emoji: '🍜',
+          en: 'Food & Drink',
+          es: 'Comida y bebida',
+          words: [
+            { hanzi: '吃', pinyin: 'chī', radical: '偏旁：口 · 部首：口', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'eat', es: 'comer', emoji: '🍚', exampleCn: '我要吃饭。', exampleEs: 'Quiero comer.' },
+            { hanzi: '喝', pinyin: 'hē', radical: '偏旁：口 · 部首：口', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'drink', es: 'beber', emoji: '🥤', exampleCn: '我要喝水。', exampleEs: 'Quiero beber agua.' },
+            { hanzi: '米', pinyin: 'mǐ', radical: '偏旁：米 · 部首：米', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'rice', es: 'arroz', emoji: '🍚', exampleCn: '我吃米。', exampleEs: 'Como arroz.' },
+            { hanzi: '面', pinyin: 'miàn', radical: '偏旁：面 · 部首：面', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'noodles', es: 'fideos', emoji: '🍜', exampleCn: '我喜欢吃面。', exampleEs: 'Me gusta comer fideos.' },
+            { hanzi: '肉', pinyin: 'ròu', radical: '偏旁：肉 · 部首：肉', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'meat', es: 'carne', emoji: '🍖', exampleCn: '肉很好吃。', exampleEs: 'La carne es deliciosa.' },
+            { hanzi: '菜', pinyin: 'cài', radical: '偏旁：艹 · 部首：艹', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'vegetable/dish', es: 'verdura/plato', emoji: '🥬', exampleCn: '我爱吃菜。', exampleEs: 'Me encanta comer verduras.' },
+            { hanzi: '茶', pinyin: 'chá', radical: '偏旁：艹 · 部首：艹', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'tea', es: 'té', emoji: '🍵', exampleCn: '我喝茶。', exampleEs: 'Bebo té.' },
+            { hanzi: '酒', pinyin: 'jiǔ', radical: '偏旁：氵 · 部首：酉', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'alcohol', es: 'alcohol', emoji: '🍷', exampleCn: '他不喝酒。', exampleEs: 'Él no bebe alcohol.' },
+            { hanzi: '汤', pinyin: 'tāng', radical: '偏旁：氵 · 部首：氵', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'soup', es: 'sopa', emoji: '🍲', exampleCn: '汤很好喝。', exampleEs: 'La sopa es deliciosa.' },
+            { hanzi: '蛋', pinyin: 'dàn', radical: '偏旁：疋 · 部首：疋', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'egg', es: 'huevo', emoji: '🥚', exampleCn: '鸡蛋很有营养。', exampleEs: 'El huevo es nutritivo.' },
+            { hanzi: '奶', pinyin: 'nǎi', radical: '偏旁：女 · 部首：女', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'milk', es: 'leche', emoji: '🥛', exampleCn: '牛奶很好喝。', exampleEs: 'La leche es deliciosa.' },
+            { hanzi: '糖', pinyin: 'táng', radical: '偏旁：米 · 部首：米', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'sugar', es: 'azúcar', emoji: '🍬', exampleCn: '糖很甜。', exampleEs: 'El azúcar es dulce.' }
+          ]
+        },
+        '动物': {
+          emoji: '🐼',
+          en: 'Animals',
+          es: 'Animales',
+          words: [
+            { hanzi: '马', pinyin: 'mǎ', radical: '偏旁：马 · 部首：马', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'horse', es: 'caballo', emoji: '🐴', exampleCn: '马跑得快。', exampleEs: 'El caballo corre rápido.' },
+            { hanzi: '鸟', pinyin: 'niǎo', radical: '偏旁：鸟 · 部首：鸟', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'bird', es: 'pájaro', emoji: '🐦', exampleCn: '鸟在飞。', exampleEs: 'El pájaro está volando.' },
+            { hanzi: '鱼', pinyin: 'yú', radical: '偏旁：鱼 · 部首：鱼', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'fish', es: 'pez', emoji: '🐟', exampleCn: '鱼在水里。', exampleEs: 'El pez está en el agua.' },
+            { hanzi: '虫', pinyin: 'chóng', radical: '偏旁：虫 · 部首：虫', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'insect', es: 'insecto', emoji: '🐛', exampleCn: '虫子很小。', exampleEs: 'El insecto es pequeño.' },
+            { hanzi: '蛇', pinyin: 'shé', radical: '偏旁：虫 · 部首：虫', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'snake', es: 'serpiente', emoji: '🐍', exampleCn: '蛇很危险。', exampleEs: 'La serpiente es peligrosa.' },
+            { hanzi: '龙', pinyin: 'lóng', radical: '偏旁：龙 · 部首：龙', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'dragon', es: 'dragón', emoji: '🐉', exampleCn: '龙是神兽。', exampleEs: 'El dragón es una bestia mítica.' },
+            { hanzi: '虎', pinyin: 'hǔ', radical: '偏旁：虍 · 部首：虍', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'tiger', es: 'tigre', emoji: '🐯', exampleCn: '老虎很厉害。', exampleEs: 'El tigre es muy feroz.' },
+            { hanzi: '兔', pinyin: 'tù', radical: '偏旁：刀 · 部首：刀', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'rabbit', es: 'conejo', emoji: '🐰', exampleCn: '兔子很可爱。', exampleEs: 'El conejo es lindo.' },
+            { hanzi: '羊', pinyin: 'yáng', radical: '偏旁：羊 · 部首：羊', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'sheep', es: 'oveja', emoji: '🐑', exampleCn: '羊在吃草。', exampleEs: 'La oveja está comiendo hierba.' },
+            { hanzi: '牛', pinyin: 'niú', radical: '偏旁：牛 · 部首：牛', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'cow', es: 'vaca', emoji: '🐮', exampleCn: '牛很大。', exampleEs: 'La vaca es grande.' },
+            { hanzi: '猪', pinyin: 'zhū', radical: '偏旁：犭 · 部首：犭', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'pig', es: 'cerdo', emoji: '🐷', exampleCn: '猪很胖。', exampleEs: 'El cerdo es gordo.' },
+            { hanzi: '狗', pinyin: 'gǒu', radical: '偏旁：犭 · 部首：犭', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'dog', es: 'perro', emoji: '🐶', exampleCn: '狗很忠诚。', exampleEs: 'El perro es leal.' }
+          ]
+        },
+        '颜色与大小': {
+          emoji: '🎨',
+          en: 'Colors & Size',
+          es: 'Colores y tamaño',
+          words: [
+            { hanzi: '白', pinyin: 'bái', radical: '偏旁：白 · 部首：白', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'white', es: 'blanco', emoji: '⚪', exampleCn: '白色很好看。', exampleEs: 'El blanco es bonito.' },
+            { hanzi: '黑', pinyin: 'hēi', radical: '偏旁：黑 · 部首：黑', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'black', es: 'negro', emoji: '⚫', exampleCn: '黑色很酷。', exampleEs: 'El negro es genial.' },
+            { hanzi: '红', pinyin: 'hóng', radical: '偏旁：纟 · 部首：纟', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'red', es: 'rojo', emoji: '🔴', exampleCn: '红色很鲜艳。', exampleEs: 'El rojo es vivo.' },
+            { hanzi: '蓝', pinyin: 'lán', radical: '偏旁：艹 · 部首：艹', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'blue', es: 'azul', emoji: '🔵', exampleCn: '天空是蓝色的。', exampleEs: 'El cielo es azul.' },
+            { hanzi: '绿', pinyin: 'lǜ', radical: '偏旁：纟 · 部首：纟', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'green', es: 'verde', emoji: '🟢', exampleCn: '草是绿色的。', exampleEs: 'La hierba es verde.' },
+            { hanzi: '黄', pinyin: 'huáng', radical: '偏旁：黄 · 部首：黄', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'yellow', es: 'amarillo', emoji: '🟡', exampleCn: '香蕉是黄色的。', exampleEs: 'El plátano es amarillo.' },
+            { hanzi: '高', pinyin: 'gāo', radical: '偏旁：高 · 部首：高', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'tall', es: 'alto', emoji: '📏', exampleCn: '他很高。', exampleEs: 'Él es alto.' },
+            { hanzi: '低', pinyin: 'dī', radical: '偏旁：亻 · 部首：亻', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'low', es: 'bajo', emoji: '📉', exampleCn: '声音很低。', exampleEs: 'El sonido es bajo.' },
+            { hanzi: '长', pinyin: 'cháng', radical: '偏旁：长 · 部首：长', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'long', es: 'largo', emoji: '📐', exampleCn: '路很长。', exampleEs: 'El camino es largo.' },
+            { hanzi: '短', pinyin: 'duǎn', radical: '偏旁：矢 · 部首：矢', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'short', es: 'corto', emoji: '📏', exampleCn: '头发很短。', exampleEs: 'El pelo es corto.' },
+            { hanzi: '多', pinyin: 'duō', radical: '偏旁：夕 · 部首：夕', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'many', es: 'mucho', emoji: '🔢', exampleCn: '这里人很多。', exampleEs: 'Hay mucha gente aquí.' },
+            { hanzi: '少', pinyin: 'shǎo', radical: '偏旁：小 · 部首：小', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'few', es: 'poco', emoji: '📉', exampleCn: '水很少。', exampleEs: 'Hay poca agua.' }
+          ]
+        },
+        '学习与学校': {
+          emoji: '📚',
+          en: 'Study & School',
+          es: 'Estudio y escuela',
+          words: [
+            { hanzi: '学', pinyin: 'xué', radical: '偏旁：子 · 部首：子', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'learn', es: 'aprender', emoji: '📚', exampleCn: '我学汉语。', exampleEs: 'Aprendo chino.' },
+            { hanzi: '生', pinyin: 'shēng', radical: '偏旁：生 · 部首：生', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'life', es: 'vida', emoji: '🌱', exampleCn: '生活很美好。', exampleEs: 'La vida es hermosa.' },
+            { hanzi: '老', pinyin: 'lǎo', radical: '偏旁：老 · 部首：老', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'old', es: 'viejo', emoji: '👴', exampleCn: '老师年纪大了。', exampleEs: 'El profesor es mayor.' },
+            { hanzi: '师', pinyin: 'shī', radical: '偏旁：巾 · 部首：巾', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'teacher', es: 'profesor', emoji: '👩‍🏫', exampleCn: '老师教我们。', exampleEs: 'El profesor nos enseña.' },
+            { hanzi: '书', pinyin: 'shū', radical: '偏旁：乙 · 部首：乙', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'book', es: 'libro', emoji: '📚', exampleCn: '我喜欢读书。', exampleEs: 'Me gusta leer libros.' },
+            { hanzi: '本', pinyin: 'běn', radical: '偏旁：木 · 部首：木', posCn: '量词', posEn: 'measure word', posEs: 'clasificador', en: 'root/book', es: 'raíz/libro', emoji: '📖', exampleCn: '这是一本书。', exampleEs: 'Este es un libro.' },
+            { hanzi: '笔', pinyin: 'bǐ', radical: '偏旁：竹 · 部首：竹', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'pen', es: 'bolígrafo', emoji: '🖊️', exampleCn: '我用笔写字。', exampleEs: 'Escribo con un bolígrafo.' },
+            { hanzi: '纸', pinyin: 'zhǐ', radical: '偏旁：纟 · 部首：纟', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'paper', es: 'papel', emoji: '📄', exampleCn: '纸很薄。', exampleEs: 'El papel es fino.' },
+            { hanzi: '写', pinyin: 'xiě', radical: '偏旁：冖 · 部首：冖', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'write', es: 'escribir', emoji: '✍️', exampleCn: '我写汉字。', exampleEs: 'Escribo caracteres chinos.' },
+            { hanzi: '读', pinyin: 'dú', radical: '偏旁：讠 · 部首：讠', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'read', es: 'leer', emoji: '📖', exampleCn: '我读书。', exampleEs: 'Leo un libro.' },
+            { hanzi: '课', pinyin: 'kè', radical: '偏旁：讠 · 部首：讠', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'lesson', es: 'lección', emoji: '📖', exampleCn: '今天的课很有趣。', exampleEs: 'La lección de hoy es interesante.' },
+            { hanzi: '题', pinyin: 'tí', radical: '偏旁：页 · 部首：页', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'question', es: 'pregunta', emoji: '❓', exampleCn: '这个问题很难。', exampleEs: 'Esta pregunta es difícil.' }
+          ]
+        },
+        '时间与日期': {
+          emoji: '⏰',
+          en: 'Time & Dates',
+          es: 'Tiempo y fechas',
+          words: [
+            { hanzi: '早', pinyin: 'zǎo', radical: '偏旁：日 · 部首：日', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'early', es: 'temprano', emoji: '🌅', exampleCn: '早上好。', exampleEs: 'Buenos días.' },
+            { hanzi: '晚', pinyin: 'wǎn', radical: '偏旁：日 · 部首：日', posCn: '形容词', posEn: 'adjective', posEs: 'adjetivo', en: 'late', es: 'tarde', emoji: '🌃', exampleCn: '晚上好。', exampleEs: 'Buenas noches.' },
+            { hanzi: '夜', pinyin: 'yè', radical: '偏旁：亠 · 部首：亠', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'night', es: 'noche', emoji: '🌙', exampleCn: '夜晚很安静。', exampleEs: 'La noche es tranquila.' },
+            { hanzi: '午', pinyin: 'wǔ', radical: '偏旁：十 · 部首：十', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'noon', es: 'mediodía', emoji: '🌞', exampleCn: '中午很热。', exampleEs: 'Al mediodía hace calor.' },
+            { hanzi: '时', pinyin: 'shí', radical: '偏旁：日 · 部首：日', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'time', es: 'tiempo', emoji: '⏰', exampleCn: '时间很宝贵。', exampleEs: 'El tiempo es valioso.' },
+            { hanzi: '分', pinyin: 'fēn', radical: '偏旁：刀 · 部首：刀', posCn: '量词', posEn: 'measure word', posEs: 'clasificador', en: 'minute', es: 'minuto', emoji: '⏱️', exampleCn: '一分钟很短。', exampleEs: 'Un minuto es corto.' },
+            { hanzi: '秒', pinyin: 'miǎo', radical: '偏旁：禾 · 部首：禾', posCn: '量词', posEn: 'measure word', posEs: 'clasificador', en: 'second', es: 'segundo', emoji: '⏲️', exampleCn: '一秒很快。', exampleEs: 'Un segundo es muy rápido.' },
+            { hanzi: '年', pinyin: 'nián', radical: '偏旁：干 · 部首：干', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'year', es: 'año', emoji: '📅', exampleCn: '新年快乐。', exampleEs: 'Feliz Año Nuevo.' },
+            { hanzi: '春', pinyin: 'chūn', radical: '偏旁：日 · 部首：日', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'spring', es: 'primavera', emoji: '🌸', exampleCn: '春天很暖和。', exampleEs: 'La primavera es cálida.' },
+            { hanzi: '夏', pinyin: 'xià', radical: '偏旁：夂 · 部首：夂', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'summer', es: 'verano', emoji: '☀️', exampleCn: '夏天很热。', exampleEs: 'El verano es muy caluroso.' },
+            { hanzi: '秋', pinyin: 'qiū', radical: '偏旁：禾 · 部首：禾', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'autumn', es: 'otoño', emoji: '🍂', exampleCn: '秋天很凉爽。', exampleEs: 'El otoño es fresco.' },
+            { hanzi: '冬', pinyin: 'dōng', radical: '偏旁：夂 · 部首：夂', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'winter', es: 'invierno', emoji: '❄️', exampleCn: '冬天很冷。', exampleEs: 'El invierno es muy frío.' }
+          ]
+        },
+        '交通出行': {
+          emoji: '🚌',
+          en: 'Transport & Travel',
+          es: 'Transporte y viajes',
+          words: [
+            { hanzi: '车', pinyin: 'chē', radical: '偏旁：车 · 部首：车', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'vehicle', es: 'vehículo', emoji: '🚗', exampleCn: '车很快。', exampleEs: 'El coche es rápido.' },
+            { hanzi: '飞', pinyin: 'fēi', radical: '偏旁：飞 · 部首：飞', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'fly', es: 'volar', emoji: '✈️', exampleCn: '鸟会飞。', exampleEs: 'Los pájaros vuelan.' },
+            { hanzi: '走', pinyin: 'zǒu', radical: '偏旁：走 · 部首：走', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'walk', es: 'caminar', emoji: '🚶', exampleCn: '我走路去学校。', exampleEs: 'Voy a la escuela caminando.' },
+            { hanzi: '跑', pinyin: 'pǎo', radical: '偏旁：足 · 部首：足', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'run', es: 'correr', emoji: '🏃‍♂️', exampleCn: '他跑得很快。', exampleEs: 'Él corre muy rápido.' },
+            { hanzi: '路', pinyin: 'lù', radical: '偏旁：足 · 部首：足', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'road', es: 'carretera', emoji: '🛣️', exampleCn: '路上有很多车。', exampleEs: 'Hay muchos coches en la carretera.' },
+            { hanzi: '桥', pinyin: 'qiáo', radical: '偏旁：木 · 部首：木', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'bridge', es: 'puente', emoji: '🌉', exampleCn: '桥很长。', exampleEs: 'El puente es largo.' },
+            { hanzi: '船', pinyin: 'chuán', radical: '偏旁：舟 · 部首：舟', posCn: '名词', posEn: 'noun', posEs: 'sustantivo', en: 'boat', es: 'barco', emoji: '🚢', exampleCn: '船在海上。', exampleEs: 'El barco está en el mar.' },
+            { hanzi: '站', pinyin: 'zhàn', radical: '偏旁：立 · 部首：立', posCn: '名词/动词', posEn: 'noun/verb', posEs: 'sustantivo/verbo', en: 'station/stand', es: 'estación/estar de pie', emoji: '🚉', exampleCn: '车站在前面。', exampleEs: 'La estación está adelante.' },
+            { hanzi: '坐', pinyin: 'zuò', radical: '偏旁：土 · 部首：土', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'sit', es: 'sentarse', emoji: '🪑', exampleCn: '请坐。', exampleEs: 'Siéntate, por favor.' },
+            { hanzi: '开', pinyin: 'kāi', radical: '偏旁：廾 · 部首：廾', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'open/drive', es: 'abrir/conducir', emoji: '🔓', exampleCn: '请开门。', exampleEs: 'Abre la puerta, por favor.' },
+            { hanzi: '关', pinyin: 'guān', radical: '偏旁：八 · 部首：八', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'close', es: 'cerrar', emoji: '🔒', exampleCn: '请关门。', exampleEs: 'Cierra la puerta, por favor.' },
+            { hanzi: '来', pinyin: 'lái', radical: '偏旁：木 · 部首：木', posCn: '动词', posEn: 'verb', posEs: 'verbo', en: 'come', es: 'venir', emoji: '🚪', exampleCn: '请来我家。', exampleEs: 'Ven a mi casa, por favor.' }
+          ]
+        }
+      };
+
+      const THEME_NAMES = Object.keys(THEMED_BANKS);
+
+      function getTodaySeed() {
+        const d = new Date();
+        return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+      }
+
+      function getTodayThemeName() {
+        return THEME_NAMES[getTodaySeed() % THEME_NAMES.length];
+      }
+
+      function getTodayTheme() {
+        const name = getTodayThemeName();
+        const bank = THEMED_BANKS[name];
+        return { name, emoji: bank.emoji, en: bank.en, es: bank.es };
+      }
+
+      function getDailyWords() {
+        const themeName = getTodayThemeName();
+        const pool = THEMED_BANKS[themeName].words;
+        const seed = getTodaySeed();
+        const offset = seed % pool.length;
+        const words = [];
+        for (let i = 0; i < 10; i++) {
+          words.push(pool[(offset + i) % pool.length]);
+        }
+        return words;
+      }
+
+      function getYesterdayWords() {
+        if (dayCount <= 1) return [];
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const seed = yesterday.getFullYear() * 10000 + (yesterday.getMonth() + 1) * 100 + yesterday.getDate();
+        const themeName = THEME_NAMES[seed % THEME_NAMES.length];
+        const pool = THEMED_BANKS[themeName].words;
+        const offset = seed % pool.length;
+        const words = [];
+        for (let i = 0; i < 10; i++) {
+          words.push(pool[(offset + i) % pool.length]);
+        }
+        return words;
+      }
+
+      let dailyWords = [];
+      let yesterdayWords = [];
+      let currentWordIndex = 0;
+      let score = 0;
+      let quizActive = false;
+      let currentQuizWordIndex = 0;
+      let quizAnswered = false;
+      let quizCorrectAnswer = '';
+      let dayCount = 1;
+      let reviewCompleted = false;
+      let reviewPending = false;
+
+      let cachedVoices = [];
+      function loadVoices() {
+        if (window.speechSynthesis) {
+          cachedVoices = window.speechSynthesis.getVoices();
+        }
+      }
+      if (window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+      }
+
+      const dayCountDisplay = document.getElementById('dayCountDisplay');
+      const themeText = document.getElementById('themeText');
+      const themeEmoji = document.getElementById('themeEmoji');
+      const themeSub = document.getElementById('themeSub');
+      const picEmoji = document.getElementById('picEmoji');
+      const hanziDisplay = document.getElementById('hanziDisplay');
+      const pinyinDisplay = document.getElementById('pinyinDisplay');
+      const posRow = document.getElementById('posRow');
+      const radicalDisplay = document.getElementById('radicalDisplay');
+      const enMeaning = document.getElementById('enMeaning');
+      const esMeaning = document.getElementById('esMeaning');
+      const exampleCn = document.getElementById('exampleCn');
+      const exampleEs = document.getElementById('exampleEs');
+      const progressText = document.getElementById('progressText');
+      const scoreDisplay = document.getElementById('scoreDisplay');
+      const nextWordBtn = document.getElementById('nextWordBtn');
+      const reviewBtn = document.getElementById('reviewBtn');
+      const speakBtn = document.getElementById('speakBtn');
+      const exampleSpeakBtn = document.getElementById('exampleSpeakBtn');
+      const studyArea = document.getElementById('studyArea');
+      const quizArea = document.getElementById('quizArea');
+      const quizPinyin = document.getElementById('quizPinyin');
+      const quizEnHint = document.getElementById('quizEnHint');
+      const quizInput = document.getElementById('quizInput');
+      const quizFeedback = document.getElementById('quizFeedback');
+      const submitAnswerBtn = document.getElementById('submitAnswerBtn');
+      const nextQuizBtn = document.getElementById('nextQuizBtn');
+      const encouragementMsg = document.getElementById('encouragementMsg');
+      const restartBtn = document.getElementById('restartBtn');
+      const globalRestartBtn = document.getElementById('globalRestartBtn');
+      const globalRestartWrap = document.getElementById('globalRestartWrap');
+      const reviewModal = document.getElementById('reviewModal');
+      const modalPinyin = document.getElementById('modalPinyin');
+      const modalInput = document.getElementById('modalInput');
+      const modalFeedback = document.getElementById('modalFeedback');
+      const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+      const modalSkipBtn = document.getElementById('modalSkipBtn');
+
+      const encouragements = [
+        '¡Sigue así, lo estás haciendo genial! 🌟',
+        '¡Muy bien! Cada día aprendes más. 💪',
+        '¡Eres increíble! No te rindas. 🚀',
+        '¡Perfecto! La práctica hace al maestro. 📚',
+        '¡Vamos! Estás progresando muchísimo. 🌈',
+        '¡Genial! Sigue con ese ánimo. ✨',
+        '¡Estupendo! Aprender chino es divertido. 🎉'
+      ];
+
+      function speakChinese(text, isSentence = false) {
+        if (!window.speechSynthesis) {
+          alert('您的浏览器不支持语音合成，请更换浏览器（推荐 Chrome / Edge / Safari）。');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'zh-CN';
+        utterance.rate = isSentence ? 0.95 : 0.85;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+
+        const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
+        const zhVoices = voices.filter(v => v.lang === 'zh-CN' || v.lang === 'zh_CN' || v.lang.startsWith('zh'));
+        let chosen = null;
+        const priorities = ['Google', 'Microsoft', 'Tingting', 'Yaoyao', 'Huihui', 'Kangkang'];
+        for (const key of priorities) {
+          chosen = zhVoices.find(v => v.name.includes(key));
+          if (chosen) break;
+        }
+        if (!chosen && zhVoices.length) chosen = zhVoices[0];
+        if (chosen) utterance.voice = chosen;
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function initDayCount() {
+        const storedDate = localStorage.getItem('mandeep_last_date');
+        const storedDays = localStorage.getItem('mandeep_day_count');
+        const todayStr = new Date().toDateString();
+
+        if (!storedDate) {
+          dayCount = 1;
+          localStorage.setItem('mandeep_last_date', todayStr);
+          localStorage.setItem('mandeep_day_count', '1');
+        } else if (storedDate !== todayStr) {
+          dayCount = (parseInt(storedDays, 10) || 1) + 1;
+          localStorage.setItem('mandeep_last_date', todayStr);
+          localStorage.setItem('mandeep_day_count', dayCount.toString());
+        } else {
+          dayCount = parseInt(storedDays, 10) || 1;
+        }
+        dayCountDisplay.textContent = dayCount;
+      }
+
+      function updateTheme() {
+        const theme = getTodayTheme();
+        themeText.textContent = theme.name;
+        themeEmoji.textContent = theme.emoji;
+        themeSub.textContent = `${theme.en} · ${theme.es}`;
+      }
+
+      function updateStudyCard() {
+        if (!dailyWords.length) return;
+        const word = dailyWords[currentWordIndex];
+        hanziDisplay.textContent = word.hanzi;
+        pinyinDisplay.textContent = word.pinyin;
+        posRow.innerHTML = `
+          <span class="pos-tag"><span class="pos-lang">中</span> ${word.posCn || '—'}</span>
+          <span class="pos-tag"><span class="pos-lang">EN</span> ${word.posEn || '—'}</span>
+          <span class="pos-tag"><span class="pos-lang">ES</span> ${word.posEs || '—'}</span>
+        `;
+        radicalDisplay.textContent = word.radical;
+        enMeaning.textContent = word.en;
+        esMeaning.textContent = word.es;
+        picEmoji.textContent = word.emoji || '📘';
+        exampleCn.textContent = word.exampleCn || '这个字很有趣。';
+        exampleEs.textContent = word.exampleEs || 'Esta palabra es interesante.';
+        progressText.textContent = `汉字 ${currentWordIndex + 1} / 10`;
+        scoreDisplay.textContent = score;
+      }
+
+      function updateQuizUI() {
+        const word = dailyWords[currentQuizWordIndex];
+        quizPinyin.textContent = word.pinyin;
+        quizEnHint.textContent = word.en;
+        quizCorrectAnswer = word.hanzi;
+        quizInput.value = '';
+        quizFeedback.textContent = '';
+        quizFeedback.className = 'feedback';
+        quizAnswered = false;
+        submitAnswerBtn.disabled = false;
+        nextQuizBtn.disabled = true;
+        encouragementMsg.textContent = encouragements[Math.floor(Math.random() * encouragements.length)];
+        picEmoji.textContent = word.emoji || '📘';
+      }
+
+      function startQuiz() {
+        if (!dailyWords.length) return;
+        quizActive = true;
+        currentQuizWordIndex = 0;
+        studyArea.classList.add('hidden');
+        quizArea.classList.remove('hidden');
+        globalRestartWrap.style.display = 'none';
+        updateQuizUI();
+        scoreDisplay.textContent = score;
+      }
+
+      function resetAll() {
+        score = 0;
+        currentWordIndex = 0;
+        dailyWords = getDailyWords();
+        yesterdayWords = getYesterdayWords();
+        quizActive = false;
+        reviewPending = false;
+        reviewCompleted = (dayCount <= 1);
+        studyArea.classList.remove('hidden');
+        quizArea.classList.add('hidden');
+        globalRestartWrap.style.display = 'block';
+        updateStudyCard();
+        scoreDisplay.textContent = score;
+        progressText.textContent = '汉字 1 / 10';
+        nextWordBtn.disabled = false;
+        reviewBtn.disabled = false;
+        updateTheme();
+      }
+
+      function checkReviewNeeded() {
+        if (dayCount <= 1) {
+          reviewPending = false;
+          reviewCompleted = true;
+          nextWordBtn.disabled = false;
+          reviewBtn.disabled = false;
+          return;
+        }
+        if (reviewCompleted || yesterdayWords.length === 0) {
+          reviewPending = false;
+          nextWordBtn.disabled = false;
+          reviewBtn.disabled = false;
+          return;
+        }
+        if (!reviewPending) {
+          reviewPending = true;
+          showReviewModal();
+          nextWordBtn.disabled = true;
+          reviewBtn.disabled = true;
+        }
+      }
+
+      function showReviewModal() {
+        if (!yesterdayWords.length) {
+          reviewCompleted = true;
+          reviewPending = false;
+          nextWordBtn.disabled = false;
+          reviewBtn.disabled = false;
+          return;
+        }
+        const randomWord = yesterdayWords[Math.floor(Math.random() * yesterdayWords.length)];
+        modalPinyin.textContent = randomWord.pinyin;
+        modalInput.value = '';
+        modalFeedback.textContent = '';
+        modalFeedback.className = 'feedback';
+        reviewModal.classList.remove('hidden');
+        reviewModal.dataset.correctHanzi = randomWord.hanzi;
+      }
+
+      function handleModalSubmit() {
+        const userAnswer = modalInput.value.trim();
+        const correct = reviewModal.dataset.correctHanzi;
+        if (!userAnswer) {
+          modalFeedback.textContent = 'Por favor, escribe algo. (请输入汉字)';
+          modalFeedback.className = 'feedback wrong';
+          return;
+        }
+        if (userAnswer === correct) {
+          modalFeedback.textContent = '✅ ¡Correcto! 复习完成，开始今天的新汉字吧。';
+          modalFeedback.className = 'feedback correct';
+          modalSubmitBtn.disabled = true;
+          setTimeout(() => {
+            reviewModal.classList.add('hidden');
+            reviewCompleted = true;
+            reviewPending = false;
+            nextWordBtn.disabled = false;
+            reviewBtn.disabled = false;
+            modalSubmitBtn.disabled = false;
+          }, 1200);
+        } else {
+          modalFeedback.textContent = `❌ Incorrecto. La respuesta correcta es: ${correct}`;
+          modalFeedback.className = 'feedback wrong';
+        }
+      }
+
+      function handleModalSkip() {
+        reviewModal.classList.add('hidden');
+        reviewCompleted = true;
+        reviewPending = false;
+        nextWordBtn.disabled = false;
+        reviewBtn.disabled = false;
+      }
+
+      function handleNextWord() {
+        if (quizActive || reviewPending) return;
+        if (currentWordIndex >= 9) {
+          startQuiz();
+          return;
+        }
+        currentWordIndex++;
+        updateStudyCard();
+      }
+
+      function handleReview() {
+        if (quizActive || reviewPending) return;
+        if (currentWordIndex > 0) {
+          currentWordIndex--;
+        }
+        updateStudyCard();
+      }
+
+      function handleSubmitAnswer() {
+        if (!quizActive || quizAnswered) return;
+        const userAnswer = quizInput.value.trim();
+        if (!userAnswer) {
+          quizFeedback.textContent = 'Por favor, escribe algo. (请输入汉字)';
+          quizFeedback.className = 'feedback wrong';
+          return;
+        }
+        const isCorrect = (userAnswer === quizCorrectAnswer);
+        if (isCorrect) {
+          score++;
+          quizFeedback.textContent = '✅ ¡Correcto! 非常好！';
+          quizFeedback.className = 'feedback correct';
+        } else {
+          quizFeedback.textContent = `❌ Incorrecto. La respuesta correcta es: ${quizCorrectAnswer}`;
+          quizFeedback.className = 'feedback wrong';
+        }
+        scoreDisplay.textContent = score;
+        submitAnswerBtn.disabled = true;
+        nextQuizBtn.disabled = false;
+        quizAnswered = true;
+      }
+
+      function handleNextQuiz() {
+        if (!quizActive) return;
+        if (currentQuizWordIndex < dailyWords.length - 1) {
+          currentQuizWordIndex++;
+          updateQuizUI();
+        } else {
+          alert('🎉 ¡Felicidades! Has completado el test. 得分: ' + score);
+          quizActive = false;
+          studyArea.classList.remove('hidden');
+          quizArea.classList.add('hidden');
+          globalRestartWrap.style.display = 'block';
+          resetAll();
+          checkReviewNeeded();
+        }
+      }
+
+      function handleRestart() {
+        resetAll();
+        checkReviewNeeded();
+      }
+
+      nextWordBtn.addEventListener('click', handleNextWord);
+      reviewBtn.addEventListener('click', handleReview);
+      submitAnswerBtn.addEventListener('click', handleSubmitAnswer);
+      nextQuizBtn.addEventListener('click', handleNextQuiz);
+      restartBtn.addEventListener('click', handleRestart);
+      globalRestartBtn.addEventListener('click', handleRestart);
+      modalSubmitBtn.addEventListener('click', handleModalSubmit);
+      modalSkipBtn.addEventListener('click', handleModalSkip);
+
+      speakBtn.addEventListener('click', () => {
+        if (dailyWords.length > 0) {
+          speakChinese(dailyWords[currentWordIndex].hanzi, false);
+        }
+      });
+
+      exampleSpeakBtn.addEventListener('click', () => {
+        if (dailyWords.length > 0) {
+          speakChinese(dailyWords[currentWordIndex].exampleCn, true);
+        }
+      });
+
+      quizInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          if (!quizAnswered && quizActive) handleSubmitAnswer();
+        }
+      });
+
+      modalInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleModalSubmit();
+        }
+      });
+
+      function init() {
+        initDayCount();
+        updateTheme();
+        dailyWords = getDailyWords();
+        yesterdayWords = getYesterdayWords();
+        resetAll();
+        checkReviewNeeded();
+        if (window.speechSynthesis) {
+          window.speechSynthesis.getVoices();
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
